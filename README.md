@@ -10,13 +10,13 @@
 
 Professional track and field is a sport where results only show as a number. They never take into account the full conditions that the athletes have to perform in. The goal for this project is to measure the impact of weather on professional athletes in track and field. I will be pulling professional results from the Diamond League and World Athletics, and adding the actual weather conditions at that stadium around that time. I will then build a dataset where each resulting time or mark contains the weather and conditions that it was set in.
 
-I enjoy running, and know first hand how much weather can impact a run. So I will primarily focus on distance events, but will also looks at some of the other events and how much they are impacted by weather. The main factors that I will be considering include temperature, humidity, wind, and altitude.
+I enjoy running and know firsthand how much weather can impact a run. So I will primarily focus on distance events, but will also look at some of the other events and how much they are impacted by weather. The main factors that I will be considering include temperature, humidity, wind, and altitude.
 
 Questions I want to answer:
 
-1. How much does variation in temperature effect distance times (1500m, 3000m, 5000m, 10000m), and is there a range where times or records are consistently set?
+1. How much does variation in temperature affect distance times (1500m, 3000m, 5000m, 10000m), and is there a range where times or records are consistently set?
 2. Are colder conditions better for distance events, and what temperature starts to negatively impact performance?
-3. Are warmer to normal conditions better for sprints or is colder conditions better for sprints?
+3. Are warmer to normal conditions better for sprints, or are colder conditions better for sprints?
 4. How much does very high or very low humidity impact performance, and is there a range where times or records are consistently set?
 5. Which venues produce the fastest times, and how much does altitude contribute to that?
 6. Can the predicted weather conditions at a meet help predict whether a world lead or a meet record is likely to happen there?
@@ -25,9 +25,9 @@ Questions I want to answer:
 
 <!-- <What analysis approach will be used to meet your goal / answer your quetions? At a base level, it will fall into the lifecycle categories of Analytics, ML, and Reverse ETL. This section should identify the category and provide more details. For example, for an analytics project you could describe an example plot(s) that you think will be useful. For an ML project, you could identify the target variable and features.> -->
 
-This is an Analytics project with possibly a small Machine Learning component if time permits. For the analytics piece, I plan to parse the results into numeric values and then normalize them. The normalization will either done using the scoring tables from World Athletics or as percentage off the season best or world record. Normalizing the results allows for all events scores to be contained on the same table. Then I will use the normalized scores to plot against temperature, humidity, wind, and altitude. I will also look at the venues and see if there are any trends in the conditions that produce the best results.
+This is an Analytics project with possibly a small Machine Learning component if time permits. For the analytics piece, I plan to parse the results into numeric values and then normalize them. The normalization will either done using the scoring tables from World Athletics or calculated as a percentage off the season best or world record. Normalizing the results allows for all event scores to be contained in the same table. Then I will use the normalized scores to plot against temperature, humidity, wind, and altitude. I will also look at the venues and see if there are any trends in the conditions that produce the best results.
 
-### Data sources
+### Data Sources
 
 <!-- <You need at least two data sources. Ideally, all data sources can be accessed via an API or other automated means so that the ingestion can be fully automated. At least one data source should be ‘dynamic’ where it is regularly refreshed with new data that needs to be ingested periodically.> -->
 
@@ -40,7 +40,7 @@ World Athletics is the overseeing organization for professional track and field,
 World Athletics Link: "https://worldathletics.org"
 Diamond League Link: "https://www.diamondleague.com"
 
-There is no offical API for the results, but the results are published on the World Athletics and Diamond League websites. So to gather this data, I will have to create a web scraper that will parse the results pages and extract the relevent data. The outdoor season runs May through September with meets roughly weekly, so I will have ingest data weekly during the season. A single meet produces a few hundred results across 10 to 15 fields, so a full season will end up being under a gigabyte once parsed.
+There is no official API for the results, but the results are published on the World Athletics and Diamond League websites. So to gather this data, I will have to create a web scraper that will parse the results pages and extract the relevant data. The outdoor season runs May through September with meets roughly weekly, so I will have to ingest data weekly during the season. A single meet produces a few hundred results across 10 to 15 fields, so a full season will end up being under a gigabyte once parsed.
 
 #### Open-Meteo Historical Weather API
 
@@ -51,9 +51,9 @@ Open-Meteo provides free weather data which can be useful for many projects. The
 Open-Meteo Archive API Link: "https://archive-api.open-meteo.com/v1/archive"
 Open-Meteo Documentation Link: "https://open-meteo.com/en/docs/historical-weather-api"
 
-Open-Meteo has an API, and has the REST design pattern which returns data in JSON format. The API's free tier allows for more than enough limits for this project, especially since I will only need to call it once per meet and date. The main data that I plan to use is temperature, humidity, dew point, apparent temperature, percipitation, surface pressure, wind speed, and wind direction.
+Open-Meteo has an API that follows the REST design pattern and returns data in JSON format. The API's free tier allows for more than enough requests for this project, especially since I will only need to call it once per meet and date. The main data that I plan to use is temperature, humidity, dew point, apparent temperature, precipitation, surface pressure, wind speed, and wind direction.
 
-#### Additional Sources if Added
+<!-- #### Additional Sources If Added -->
 
 <!-- <Document your additional data source(s) as needed. Follow the guidance for data source 1.> -->
 
