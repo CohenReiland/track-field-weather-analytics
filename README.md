@@ -1,55 +1,83 @@
-# <Your project name>
+# Weather Conditions and Performance in Professional Track and Field
 
-<Note - Replace all instructions within "<>" with your content.  Also delete the "<>">
+<!-- <Note - Replace all instructions within "<>" with your content. Also delete the "<>"> -->
 
-## Project Overview 
+## Project Overview
 
 ### Business goal
-<This section is the first thing that someone coming to the repo will read, so make a compelling reason why they should be interested in this project. This will likely align with why you are interested in the project.  Somes questions to think about and answer include:  What is the overall goal of the analysis?  Why are you undertaking it?  What specific questions do you plan to answer with the analysis?>
+
+<!-- <This section is the first thing that someone coming to the repo will read, so make a compelling reason why they should be interested in this project. This will likely align with why you are interested in the project. Some questions to think about and answer include:  What is the overall goal of the analysis?  Why are you undertaking it?  What specific questions do you plan to answer with the analysis?> -->
+
+Professional track and field is a sport where results only show as a number. They never take into account the full conditions that the athletes have to perform in. The goal for this project is to measure the impact of weather on professional athletes in track and field. I will be pulling professional results from the Diamond League and World Athletics, and adding the actual weather conditions at that stadium around that time. I will then build a dataset where each resulting time or mark contains the weather and conditions that it was set in.
+
+I enjoy running, and know first hand how much weather can impact a run. So I will primarily focus on distance events, but will also looks at some of the other events and how much they are impacted by weather. The main factors that I will be considering include temperature, humidity, wind, and altitude.
+
+Questions I want to answer:
+
+1. How much does variation in temperature effect distance times (1500m, 3000m, 5000m, 10000m), and is there a range where times or records are consistently set?
+2. Are colder conditions better for distance events, and what temperature starts to negatively impact performance?
+3. Are warmer to normal conditions better for sprints or is colder conditions better for sprints?
+4. How much does very high or very low humidity impact performance, and is there a range where times or records are consistently set?
+5. Which venues produce the fastest times, and how much does altitude contribute to that?
+6. Can the predicted weather conditions at a meet help predict whether a world lead or a meet record is likely to happen there?
 
 ### Analysis approach
-<What analysis approach will be used to meet your goal / answer your quetions?  At a base level, it will fall into the lifecycle categories of Analytics, ML, and Reverse ETL.  This section should identify the category and provide more details.  For example, for an analytics project you could describe an example plot(s) that you think will be useful. For an ML project, you could identify the target variable and features.>
+
+<!-- <What analysis approach will be used to meet your goal / answer your quetions? At a base level, it will fall into the lifecycle categories of Analytics, ML, and Reverse ETL. This section should identify the category and provide more details. For example, for an analytics project you could describe an example plot(s) that you think will be useful. For an ML project, you could identify the target variable and features.> -->
+
 
 ### Data sources
-<You need at least two data sources.  Ideally, all data sources can be accessed via an API or other automated means so that the ingestion can be fully automated.  At least one data source should be ‘dynamic’ where it is regularly refreshed with new data that needs to be ingested periodically.> 
+
+<You need at least two data sources. Ideally, all data sources can be accessed via an API or other automated means so that the ingestion can be fully automated. At least one data source should be ‘dynamic’ where it is regularly refreshed with new data that needs to be ingested periodically.>
 
 #### <Your data source 1>
-<Document your first data source.  Include an overview of the data source, the specific location (URL), expected access to the data, how it will be used for your analysis, etc.  Some technical content like number of columns and rows, data types, overall size of the data, refresh frequency, etc is appropriate also.>
+
+<Document your first data source. Include an overview of the data source, the specific location (URL), expected access to the data, how it will be used for your analysis, etc. Some technical content like number of columns and rows, data types, overall size of the data, refresh frequency, etc is appropriate also.>
 
 #### <Your data source 2>
-<Document your second data source.  Follow the guidance for data source 1.>
+
+<Document your second data source. Follow the guidance for data source 1.>
 
 #### <Your additonal data source(s)>
-<Document your additional data source(s) as needed.  Follow the guidance for data source 1.>
+
+<Document your additional data source(s) as needed. Follow the guidance for data source 1.>
 
 ## Design - Data engineering lifecycle details
-This project aligns with the data engineering lifecycle.  The lifecycle is the foundation of the book, <u>Fundamentals of Data Engineering</u>, by Joe Ries and Matt Hously.  A screenshot of the lifecycle from the book is shown below.
+
+This project aligns with the data engineering lifecycle. The lifecycle is the foundation of the book, <u>Fundamentals of Data Engineering</u>, by Joe Ries and Matt Hously. A screenshot of the lifecycle from the book is shown below.
 
 ![Data Engineering Lifecycle](SupplementaryInfo/DataEngineeringLifecycle.png)
 
 This design section describes how this project implements the data engineering lifecycle.
 
 ### Architecture and technology choices
-<The default expectation is that you will use a lakehouse architectural approach for this project.  In most cases, the medallion architecture pattern will further clarify the data states and how the data is processed.  If your approach aligns with these expectations, simply stating that here will provide enough context for most readers (along with the details below).  If you are considering a different approach, then more elaboration is required (along with discussion with your instructor) >
+
+<The default expectation is that you will use a lakehouse architectural approach for this project. In most cases, the medallion architecture pattern will further clarify the data states and how the data is processed. If your approach aligns with these expectations, simply stating that here will provide enough context for most readers (along with the details below). If you are considering a different approach, then more elaboration is required (along with discussion with your instructor) >
 
 ### Data storage
-<What is your data storage organization?  What file format(s) are you using?  What are the important considerations for storage in your solution?>
+
+<What is your data storage organization? What file format(s) are you using? What are the important considerations for storage in your solution?>
 
 ### Ingestion
-<Design documentation for ingestion goes here.  Where does the data come from?  How is it ingested?  Where is it stored (be specific)?>
+
+<Design documentation for ingestion goes here. Where does the data come from? How is it ingested? Where is it stored (be specific)?>
 
 ### Transformation - Bronze to Silver
-<Design documentation for transformation goes here.  What steps are required to transform the data from its original form? Where is it stored (be specific)?  Note - a transformation to an efficient data storage format such as delta lake is expected.>
+
+<Design documentation for transformation goes here. What steps are required to transform the data from its original form? Where is it stored (be specific)? Note - a transformation to an efficient data storage format such as delta lake is expected.>
 
 ### Serving - Silver to Gold
-<Design documentation for serving goes here.  What steps are required to transform the initial transformation into a format optimal for your analysis approach? Where is it stored (be specific)?  >
+
+<Design documentation for serving goes here. What steps are required to transform the initial transformation into a format optimal for your analysis approach? Where is it stored (be specific)? >
 
 ## Undercurrents
-<The data engineering lifecylce identifies several undercurrents.  Identify and document the undercurrents (at least two) that are most relevant to your project.  Explain why these are the most relevant.  Keep in mind that the people accessing the repo may not know about undercurrents, so provide some context.>
+
+<The data engineering lifecylce identifies several undercurrents. Identify and document the undercurrents (at least two) that are most relevant to your project. Explain why these are the most relevant. Keep in mind that the people accessing the repo may not know about undercurrents, so provide some context.>
 
 ## Implementation
 
 ### Navigating the repo
 
 ### Reproduction steps
+
 <The spirit of this effort is that someone else could start with this repo and reproduce your analysis.  Outline the steps required to do so in this section.  This should include a description of the repo layout to ease navigation.>
