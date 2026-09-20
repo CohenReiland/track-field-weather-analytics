@@ -29,19 +29,33 @@ This is an Analytics project with possibly a small Machine Learning component if
 
 ### Data sources
 
-<You need at least two data sources. Ideally, all data sources can be accessed via an API or other automated means so that the ingestion can be fully automated. At least one data source should be ‘dynamic’ where it is regularly refreshed with new data that needs to be ingested periodically.>
+<!-- <You need at least two data sources. Ideally, all data sources can be accessed via an API or other automated means so that the ingestion can be fully automated. At least one data source should be ‘dynamic’ where it is regularly refreshed with new data that needs to be ingested periodically.> -->
 
-#### <Your data source 1>
+#### World Athletics & Diamond League Results
 
-<Document your first data source. Include an overview of the data source, the specific location (URL), expected access to the data, how it will be used for your analysis, etc. Some technical content like number of columns and rows, data types, overall size of the data, refresh frequency, etc is appropriate also.>
+<!-- <Document your first data source. Include an overview of the data source, the specific location (URL), expected access to the data, how it will be used for your analysis, etc. Some technical content like number of columns and rows, data types, overall size of the data, refresh frequency, etc is appropriate also.> -->
 
-#### <Your data source 2>
+World Athletics is the overseeing organization for professional track and field, and it publishes official results for every sanctioned meet. The track and field Diamond League and World Championships are covered in those results. Each result has the athlete, nationality, event, mark, place, round, competition, venue, and date, and outdoor sprints, hurdles, and horizontal jumps also carry an official wind reading.
 
-<Document your second data source. Follow the guidance for data source 1.>
+World Athletics Link: "https://worldathletics.org"
+Diamond League Link: "https://www.diamondleague.com"
 
-#### <Your additonal data source(s)>
+There is no offical API for the results, but the results are published on the World Athletics and Diamond League websites. So to gather this data, I will have to create a web scraper that will parse the results pages and extract the relevent data. The outdoor season runs May through September with meets roughly weekly, so I will have ingest data weekly during the season. A single meet produces a few hundred results across 10 to 15 fields, so a full season will end up being under a gigabyte once parsed.
 
-<Document your additional data source(s) as needed. Follow the guidance for data source 1.>
+#### Open-Meteo Historical Weather API
+
+<!-- <Document your second data source. Follow the guidance for data source 1.> -->
+
+Open-Meteo provides free weather data which can be useful for many projects. The data source can go back as far as 1940, and covers nearly any latitude and longitude. I am able to request data in hourly segments, which will be useful since I will be able to pull the specific time periods events were held instead of using the daily average. This can be important since some events may be held during different times of the day when the temperature and other variables differ significantly.
+
+Open-Meteo Archive API Link: "https://archive-api.open-meteo.com/v1/archive"
+Open-Meteo Documentation Link: "https://open-meteo.com/en/docs/historical-weather-api"
+
+Open-Meteo has an API, and has the REST design pattern which returns data in JSON format. The API's free tier allows for more than enough limits for this project, especially since I will only need to call it once per meet and date. The main data that I plan to use is temperature, humidity, dew point, apparent temperature, percipitation, surface pressure, wind speed, and wind direction.
+
+#### Additional Sources if Added
+
+<!-- <Document your additional data source(s) as needed. Follow the guidance for data source 1.> -->
 
 ## Design - Data engineering lifecycle details
 
