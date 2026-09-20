@@ -4,7 +4,7 @@
 
 ## Project Overview
 
-### Business goal
+### Business Goal
 
 <!-- <This section is the first thing that someone coming to the repo will read, so make a compelling reason why they should be interested in this project. This will likely align with why you are interested in the project. Some questions to think about and answer include:  What is the overall goal of the analysis?  Why are you undertaking it?  What specific questions do you plan to answer with the analysis?> -->
 
@@ -21,10 +21,11 @@ Questions I want to answer:
 5. Which venues produce the fastest times, and how much does altitude contribute to that?
 6. Can the predicted weather conditions at a meet help predict whether a world lead or a meet record is likely to happen there?
 
-### Analysis approach
+### Analysis Approach
 
 <!-- <What analysis approach will be used to meet your goal / answer your quetions? At a base level, it will fall into the lifecycle categories of Analytics, ML, and Reverse ETL. This section should identify the category and provide more details. For example, for an analytics project you could describe an example plot(s) that you think will be useful. For an ML project, you could identify the target variable and features.> -->
 
+This is an Analytics project with possibly a small Machine Learning component if time permits. For the analytics piece, I plan to parse the results into numeric values and then normalize them. The normalization will either done using the scoring tables from World Athletics or as percentage off the season best or world record. Normalizing the results allows for all events scores to be contained on the same table. Then I will use the normalized scores to plot against temperature, humidity, wind, and altitude. I will also look at the venues and see if there are any trends in the conditions that produce the best results.
 
 ### Data sources
 
