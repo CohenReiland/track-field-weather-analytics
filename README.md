@@ -23,7 +23,7 @@ Questions I want to answer:
 
 ### Analysis Approach
 
-<!-- <What analysis approach will be used to meet your goal / answer your quetions? At a base level, it will fall into the lifecycle categories of Analytics, ML, and Reverse ETL. This section should identify the category and provide more details. For example, for an analytics project you could describe an example plot(s) that you think will be useful. For an ML project, you could identify the target variable and features.> -->
+<!-- <What analysis approach will be used to meet your goal / answer your questions? At a base level, it will fall into the lifecycle categories of Analytics, ML, and Reverse ETL. This section should identify the category and provide more details. For example, for an analytics project you could describe an example plot(s) that you think will be useful. For an ML project, you could identify the target variable and features.> -->
 
 This is an Analytics project with possibly a small Machine Learning component if time permits. For the analytics piece, I plan to parse the results into numeric values and then normalize them. The normalization will either done using the scoring tables from World Athletics or calculated as a percentage off the season best or world record. Normalizing the results allows for all event scores to be contained in the same table. Then I will use the normalized scores to plot against temperature, humidity, wind, and altitude. I will also look at the venues and see if there are any trends in the conditions that produce the best results.
 
@@ -67,15 +67,62 @@ This design section describes how this project implements the data engineering l
 
 ### Architecture and technology choices
 
-<The default expectation is that you will use a lakehouse architectural approach for this project. In most cases, the medallion architecture pattern will further clarify the data states and how the data is processed. If your approach aligns with these expectations, simply stating that here will provide enough context for most readers (along with the details below). If you are considering a different approach, then more elaboration is required (along with discussion with your instructor) >
+<!-- <The default expectation is that you will use a lakehouse architectural approach for this project. In most cases, the medallion architecture pattern will further clarify the data states and how the data is processed. If your approach aligns with these expectations, simply stating that here will provide enough context for most readers (along with the details below). If you are considering a different approach, then more elaboration is required (along with discussion with your instructor) > -->
+
+This project will follow the lakehouse architecture using the medallion pattern. All storage will be in Azure Data Lake Storage, and all processing will be done in Azure Databricks using Python and PySpark. The ingestion logic will be written as a small python module in the repo instead of in the notebook cells. The Databricks notebooks will import that module and run it. This keeps the notebooks short, lets me test the scraper locally, and makes it easier to add unit tests later.
 
 ### Data storage
 
-<What is your data storage organization? What file format(s) are you using? What are the important considerations for storage in your solution?>
+<!-- <What is your data storage organization? What file format(s) are you using? What are the important considerations for storage in your solution?> -->
+
+The storage account has three containers, one for each layer of the medallion architecture. Splitting the layers into separate containers keeps each stage clearly separated.
+
+```
+bronze/
+    worldathletics/calendar_raw/ingest_date=(Date)/
+    worldathletics/results_raw/ingest_date=(Date)/competition_id=(ID)/
+    openmeteo/hourly_raw/ingest_date=(Date)/competition_id=(ID)/
+    reference/venues.csv
+    _ingest_log/
+silver/
+    competitions/
+    results/
+    venues/
+    weather_hourly/
+gold/
+    performance_weather/
+```
+
+The Bronze container holds the data exactly as it was scrapped. For World Athletics it is stored as the raw HTML for each result page. It will be compressed with gzip and will also contain a small JSON file with the URL, fetch time, and HTTP status. For Open-Meteo, it it will be the JSON response saved as is, with one file per venue and date. Bronze will also hold a copy of `venues.csv` and the ingest log. It is split using the date the data was ingested, so if it is run twice it will land in a different folder instead of overwriting anything.
+
+The Silver and Gold containers will store data in Delta Lake format. It makes it easy to enforce schema, have ACID writes, and time travel, so I can trace back to earlier versions if the transformation script breaks. The results table in Silver will be split by season.
 
 ### Ingestion
 
-<Design documentation for ingestion goes here. Where does the data come from? How is it ingested? Where is it stored (be specific)?>
+<!-- <Design documentation for ingestion goes here. Where does the data come from? How is it ingested? Where is it stored (be specific)?> -->
+
+The code run as a notebook in `src/IngestToBronze` that imports the Python ingestion code. I can also run the code locally, but that is only for testing. Neither source needs an API key.
+
+Each run is tracked in an ingest log at `bronze/_ingest_log/`. It records the source, the item fetched, the status, the Bronze path, and the time. The job skips anything that already has a successful row, so it can run multiple times without duplicating data or adding extra load on the site.
+
+**World Athletics (Diamond League)**
+
+There is no official API, so results will be gathered using web scraping with the Python `requests`. Each page stores its data as embedded JSON in a tag, so the scraper only needs to save the HTML. Two pages are used:
+
+1. Calendar: `https://worldathletics.org/competition/calendar-results?competitionGroupId=627` lists every Diamond League meet. The backfill will page through it, and weekly runs filter it with start and end dates.
+2. Results: `https://worldathletics.org/competition/calendar-results/results/(competitionId)?day=(N)` is requested for each day of every meet that is not in the ingest log.
+
+No transformation is done before saving other than gzip. Calendar pages go to `bronze/worldathletics/calendar_raw/` and results pages go to `bronze/worldathletics/results_raw/` along with their metadata file. Parsing the JSON into rows happens in the Bronze to Silver step.
+
+The backfill is a one time run of the same code over every Diamond League meet since 2010.
+
+**Open-Meteo Weather Data**
+
+Open-Meteo is accessed through its REST API, with one call per meet to `https://archive-api.open-meteo.com/v1/archive`. Each call passes the venue's latitude and longitude, the meet's start and end date, the hourly variables, and the venue's time zone.
+
+The dates come from the calendar, and the venue details will have to come from `venues.csv` which I plan to have in `src/IngestToBronze`. It will have a row for each of the 29 venues with coordinates, elevation, time zone, and a typical session window. Each run copies it to `bronze/reference/venues.csv`. If a venue is missing from the file, the run should log a warning and skip that meet's weather until it is added.
+
+No transformation is done before saving. Each response is written as is to `bronze/openmeteo/hourly_raw/`, and averaging over the session window happens later in Silver to Gold.
 
 ### Transformation - Bronze to Silver
 
