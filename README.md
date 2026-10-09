@@ -10,7 +10,7 @@
 
 Professional track and field is a sport where results only show as a number. They never take into account the full conditions that the athletes have to perform in. The goal for this project is to measure the impact of weather on professional athletes in track and field. I will be pulling professional results from the Diamond League and World Athletics, and adding the actual weather conditions at that stadium around that time. I will then build a dataset where each resulting time or mark contains the weather and conditions that it was set in.
 
-I enjoy running and know firsthand how much weather can impact a run. So I will primarily focus on distance events, but will also look at some of the other events and how much they are impacted by weather. The main factors that I will be considering include temperature, humidity, wind, and altitude.
+I enjoy running and know firsthand how much weather can impact a run. So I will primarily focus on distance events, but will also look at some of the other events and how much they are impacted by weather. The main factors that I will be considering include temperature, humidity, and wind.
 
 Questions I want to answer:
 
@@ -18,14 +18,14 @@ Questions I want to answer:
 2. Are colder conditions better for distance events, and what temperature starts to negatively impact performance?
 3. Are warmer to normal conditions better for sprints, or are colder conditions better for sprints?
 4. How much does very high or very low humidity impact performance, and is there a range where times or records are consistently set?
-5. Which venues produce the fastest times, and how much does altitude contribute to that?
-6. Can the predicted weather conditions at a meet help predict whether a world lead or a meet record is likely to happen there?
+5. Which venues produce the fastest times, and how much does weather contribute to that?
+6. Can the weather conditions at a meet help predict whether a world lead or a meet record is likely to happen there?
 
 ### Analysis Approach
 
 <!-- <What analysis approach will be used to meet your goal / answer your questions? At a base level, it will fall into the lifecycle categories of Analytics, ML, and Reverse ETL. This section should identify the category and provide more details. For example, for an analytics project you could describe an example plot(s) that you think will be useful. For an ML project, you could identify the target variable and features.> -->
 
-This is an Analytics project with possibly a small Machine Learning component if time permits. For the analytics piece, I plan to parse the results into numeric values and then normalize them. The normalization will either done using the scoring tables from World Athletics or calculated as a percentage off the season best or world record. Normalizing the results allows for all event scores to be contained in the same table. Then I will use the normalized scores to plot against temperature, humidity, wind, and altitude. I will also look at the venues and see if there are any trends in the conditions that produce the best results.
+This is an Analytics project with possibly a small Machine Learning component if time permits. For the analytics piece, I plan to parse the results into numeric values and then normalize them. The normalization will either done using the scoring tables from World Athletics or calculated as a percentage off the season best or world record. Normalizing the results allows for all event scores to be contained in the same table. Then I will use the normalized scores to plot against temperature, humidity, and wind. I will also look at the venues and see if there are any trends in the conditions that produce the best results.
 
 ### Data Sources
 
@@ -46,12 +46,12 @@ There is no official API for the results, but the results are published on the W
 
 <!-- <Document your second data source. Follow the guidance for data source 1.> -->
 
-Open-Meteo provides free weather data which can be useful for many projects. The data source can go back as far as 1940, and covers nearly any latitude and longitude. I am able to request data in hourly segments, which will be useful since I will be able to pull the specific time periods events were held instead of using the daily average. This can be important since some events may be held during different times of the day when the temperature and other variables differ significantly.
+Open-Meteo provides free weather data which can be useful for many projects. The data source can go back as far as 1940, and covers nearly any latitude and longitude. I am able to request data in hourly segments, which is useful since I can average the weather over the hours each venue usually holds its meet instead of using the daily average. This can be important since some events may be held during different times of the day when the temperature and other variables differ significantly.
 
 Open-Meteo Archive API Link: "https://archive-api.open-meteo.com/v1/archive"
 Open-Meteo Documentation Link: "https://open-meteo.com/en/docs/historical-weather-api"
 
-Open-Meteo has an API that follows the REST design pattern and returns data in JSON format. The API's free tier allows for more than enough requests for this project, especially since I will only need to call it once per meet and date. The main data that I plan to use is temperature, humidity, dew point, apparent temperature, precipitation, surface pressure, wind speed, and wind direction.
+Open-Meteo has an API that follows the REST design pattern and returns data in JSON format. The API's free tier allows for more than enough requests for this project, especially since I will only need to call it once per meet. The main data that I plan to use is temperature, humidity, dew point, apparent temperature, precipitation, surface pressure, wind speed, and wind direction.
 
 <!-- #### Additional Sources If Added -->
 
