@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local ingestion output (real runs write to the Databricks volume)
+data/
