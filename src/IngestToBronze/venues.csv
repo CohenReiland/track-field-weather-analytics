@@ -1,0 +1,30 @@
+wa_venue,city,country,latitude,longitude,elevation_m,timezone,session_start_local,session_end_local
+"Alexander Stadium, Birmingham (GBR)",Birmingham,GBR,52.5309,-1.9062,108,Europe/London,13:00,16:00
+"Bislett Stadion, Oslo (NOR)",Oslo,NOR,59.9249,10.7334,41,Europe/Oslo,19:00,22:00
+"Boudewijnstadion, Bruxelles (BEL)",Bruxelles,BEL,50.8957,4.3341,52,Europe/Brussels,19:00,22:00
+"China Textile City Sports Centre, Shaoxing/Keqiao (CHN)",Shaoxing/Keqiao,CHN,30.0989,120.4946,9,Asia/Shanghai,19:00,22:00
+"Cobb Track and Angell Field, Palo Alto, CA (USA)","Palo Alto, CA",USA,37.4319,-122.1632,21,America/Los_Angeles,12:00,15:00
+"Complexe Sportif Prince Moulay Abdellah, Rabat (MAR)",Rabat,MAR,33.9598,-6.8891,15,Africa/Casablanca,19:00,22:00
+"Crystal Palace, London (GBR)",London,GBR,51.4204,-0.0691,84,Europe/London,14:00,17:00
+"Egret Stadium, Xiamen (CHN)",Xiamen,CHN,24.5668,118.1951,16,Asia/Shanghai,19:00,22:00
+"Hampden Park, Glasgow (GBR)",Glasgow,GBR,55.8260,-4.2519,35,Europe/London,14:00,17:00
+"Hayward Field, Eugene, OR (USA)","Eugene, OR",USA,44.0422,-123.0708,133,America/Los_Angeles,12:00,15:00
+"Icahn Stadium, New York, NY (USA)","New York, NY",USA,40.7933,-73.9253,4,America/New_York,13:00,16:00
+"International Stadium, Gateshead (GBR)",Gateshead,GBR,54.9609,-1.5798,28,Europe/London,13:00,16:00
+"Khalifa International Stadium, Doha (QAT)",Doha,QAT,25.2637,51.4492,28,Asia/Qatar,18:00,21:00
+"Le Grand Stade, Marrakech (MAR)",Marrakech,MAR,31.7070,-7.9804,407,Africa/Casablanca,19:00,22:00
+"Letzigrund, Zürich (SUI)",Zürich,SUI,47.3828,8.5037,414,Europe/Zurich,19:00,22:00
+"Olympiastadion, Stockholm (SWE)",Stockholm,SWE,59.3452,18.0788,23,Europe/Stockholm,19:00,22:00
+"Olympic Stadium, London (GBR)",London,GBR,51.5386,-0.0166,10,Europe/London,14:00,17:00
+"Place de l'Europe, Lausanne (SUI)",Lausanne,SUI,46.5208,6.6306,483,Europe/Zurich,19:00,22:00
+"Shanghai Stadium, Shanghai (CHN)",Shanghai,CHN,31.1833,121.4374,13,Asia/Shanghai,19:00,22:00
+"Stade Charléty, Paris (FRA)",Paris,FRA,48.8181,2.3461,53,Europe/Paris,19:00,22:00
+"Stade Louis II, Monaco (MON)",Monaco,MON,43.7276,7.4155,20,Europe/Monaco,20:00,23:00
+"Stade Olympique de la Pontaise, Lausanne (SUI)",Lausanne,SUI,46.5332,6.6243,596,Europe/Zurich,19:00,22:00
+"Stade Olympique, Rabat (MAR)",Rabat,MAR,33.9571,-6.8912,44,Africa/Casablanca,19:00,22:00
+"Stade de France, Paris-St-Denis (FRA)",Paris-St-Denis,FRA,48.9245,2.3601,33,Europe/Paris,19:00,22:00
+"Stadio Luigi Ridolfi, Firenze (ITA)",Firenze,ITA,43.7793,11.2808,62,Europe/Rome,20:00,23:00
+"Stadio Olimpico, Roma (ITA)",Roma,ITA,41.9339,12.4547,17,Europe/Rome,20:00,23:00
+"Stadion Śląski, Chorzów (POL)",Chorzów,POL,50.2882,18.9735,283,Europe/Warsaw,17:00,20:00
+"Suhaim bin Hamad Stadium, Doha (QAT)",Doha,QAT,25.3166,51.5123,6,Asia/Qatar,18:00,21:00
+"Suzhou Olympic Sports Centre, Suzhou (CHN)",Suzhou,CHN,31.3070,120.7445,3,Asia/Shanghai,19:00,22:00
