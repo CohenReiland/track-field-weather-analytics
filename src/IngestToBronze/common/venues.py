@@ -18,14 +18,14 @@ def load_venues(path: Path = VENUES_CSV) -> dict[str, dict]:
         return {row["wa_venue"]: row for row in reader}
 
 
-# Check: run from the repo root with  python src/IngestToBronze/venues.py
+# Check: run from the repo root with  python src/IngestToBronze/common/venues.py
 # Needs the time zone database locally:  pip install tzdata
 if __name__ == "__main__":
     import re
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-    from http_client import HttpClient
-    from wa_calendar import fetch_calendar
+    from common.http_client import HttpClient
+    from sources.wa_calendar import fetch_calendar
 
     venues = load_venues()
     print(f"Loaded {len(venues)} venues from {VENUES_CSV.name}\n")

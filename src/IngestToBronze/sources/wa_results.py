@@ -2,8 +2,8 @@
 
 from datetime import datetime, timezone
 
-from http_client import HttpClient
-from next_data import extract_next_data
+from common.http_client import HttpClient
+from common.next_data import extract_next_data
 
 RESULTS_URL = (
     "https://worldathletics.org/competition/calendar-results/results/{competition_id}"
@@ -57,7 +57,7 @@ def fetch_results(client: HttpClient, competition_id: int) -> list[dict]:
     return raw_pages
 
 
-# Check: run from the repo root with  python src/IngestToBronze/wa_results.py
+# Check: run from the repo root with  python src/IngestToBronze/sources/wa_results.py
 if __name__ == "__main__":
     import logging
     from pathlib import Path

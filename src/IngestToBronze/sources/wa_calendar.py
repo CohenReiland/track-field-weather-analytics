@@ -2,8 +2,8 @@
 
 from datetime import datetime, timezone
 
-from http_client import HttpClient
-from next_data import extract_next_data
+from common.http_client import HttpClient
+from common.next_data import extract_next_data
 
 CALENDAR_URL = "https://worldathletics.org/competition/calendar-results"
 DIAMOND_LEAGUE_GROUP_ID = 627
@@ -74,7 +74,7 @@ def fetch_calendar(
     return raw_pages, meets
 
 
-# Check: run from the repo root with  python src/IngestToBronze/wa_calendar.py
+# Check: run from the repo root with  python src/IngestToBronze/sources/wa_calendar.py
 if __name__ == "__main__":
     import logging
     from collections import Counter

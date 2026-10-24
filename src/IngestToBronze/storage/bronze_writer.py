@@ -84,7 +84,7 @@ def save_weather(
     return (folder / "weather.json").as_posix()
 
 
-# Check: run from the repo root with  python src/IngestToBronze/bronze_writer.py
+# Check: run from the repo root with  python src/IngestToBronze/storage/bronze_writer.py
 # Uses the saved test pages, so no network. Writes to data/bronze (git-ignored).
 if __name__ == "__main__":
     from datetime import date

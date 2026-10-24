@@ -2,7 +2,7 @@
 
 import json
 
-from http_client import HttpClient
+from common.http_client import HttpClient
 
 ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
 
@@ -55,11 +55,11 @@ def is_complete(raw_json: str) -> bool:
     return bool(temperature) and all(t is not None for t in temperature)
 
 
-# Check: run from the repo root with  python src/IngestToBronze/openmeteo.py
+# Check: run from the repo root with  python src/IngestToBronze/sources/openmeteo.py
 if __name__ == "__main__":
     import logging
 
-    from venues import load_venues
+    from common.venues import load_venues
 
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"

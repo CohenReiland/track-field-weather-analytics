@@ -79,7 +79,7 @@ def append(spark, table: str, rows: list[dict]) -> None:
     )
 
 
-# Local check: run from the repo root with  python src/IngestToBronze/ingest_log.py
+# Local check: run from the repo root with  python src/IngestToBronze/storage/ingest_log.py
 # Only make_row runs locally. The Spark functions are checked in Databricks.
 if __name__ == "__main__":
     ok = make_row(
