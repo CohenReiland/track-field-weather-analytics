@@ -137,7 +137,21 @@ No transformation is done before saving. Each response is written as is to `bron
 
 ### Transformation - Bronze to Silver
 
-<Design documentation for transformation goes here. What steps are required to transform the data from its original form? Where is it stored (be specific)? Note - a transformation to an efficient data storage format such as delta lake is expected.>
+<!-- <Design documentation for transformation goes here. What steps are required to transform the data from its original form? Where is it stored (be specific)? Note - a transformation to an efficient data storage format such as delta lake is expected.> -->
+
+For the bronze to silver transformation we will use a notebook in `src/BronzeToSilver` that uses similar Python transformation code as ingestion. The notebook will read the newest copies of each bronze file and will write it in the `silver` container in Delta Lake format. It will end up looking like the following format:
+
+```
+silver/
+    competitions/       # One row per meet, from the calendar pages
+    results/            # One row per athlete per race, split by season
+    venues/             # Copy of venues.csv from bronze
+    weather_hourly/     # One row per hour of each meet
+```
+
+The competition is in bronze as embedded JSON, which will get pulled out and put into rows. The event marks in `bronze` are text, so times will be converted into seconds and distances into meeters. Also statuses related to the results like DNF, DNS, DQ, and NM will be put into another column. Lastly, each result will get date stamped so that multi date meets will get their compete date for weather matching.
+
+Tables will be written / inserted into using merge so that multiple runs of the notebook does not create duplicates. 
 
 ### Serving - Silver to Gold
 
