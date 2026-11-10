@@ -174,7 +174,13 @@ Since the scoring will be based on all seasons, it will have to be overwritten e
 
 ## Undercurrents
 
-<The data engineering lifecylce identifies several undercurrents. Identify and document the undercurrents (at least two) that are most relevant to your project. Explain why these are the most relevant. Keep in mind that the people accessing the repo may not know about undercurrents, so provide some context.>
+<!-- <The data engineering lifecylce identifies several undercurrents. Identify and document the undercurrents (at least two) that are most relevant to your project. Explain why these are the most relevant. Keep in mind that the people accessing the repo may not know about undercurrents, so provide some context.> -->
+
+Since undercurrents apply to all stages of the lifecycle, I will focus on the two that are the most relevant to this project.
+
+**Orchestration** - It is the running of each pipeline in the correct order and on time. For this project it matters since new results are published weekly during the season, and each layer of the project relies on the previous layer. I plan to use a Databricks Job to run IngestToBronze, BronzeToSilver, and SilverToGold in order each week. The job will be scheduled weekly from May through September.
+
+**Software Engineering** - This undercurrent is about apply good practices like version control, reusuable code, and testing. This is especially relevant to my rpoject since the tack data does not have an API, so the data is relying on the scraper and parser to work correctly. All code is in GitHub, and the logic is in Python modules that are imported into notebooks. Saved test pages are used to test the parser without calling the website. 
 
 ## Implementation
 
