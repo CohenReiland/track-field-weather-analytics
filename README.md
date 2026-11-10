@@ -155,7 +155,22 @@ Tables will be written / inserted into using merge so that multiple runs of the 
 
 ### Serving - Silver to Gold
 
-<Design documentation for serving goes here. What steps are required to transform the initial transformation into a format optimal for your analysis approach? Where is it stored (be specific)? >
+<!-- <Design documentation for serving goes here. What steps are required to transform the initial transformation into a format optimal for your analysis approach? Where is it stored (be specific)? > -->
+
+For the silver to gold serving, we will use another notebook in `src/SilverToGold` that builds a wide Delta table with one row per result. Since we only have two sources and don't want to overcomplicate the analysis, we will not use STAR schema. The folder structure will looks similar to the following:
+
+``` 
+gold/performance_weather/
+``` 
+
+The main work for this section will include filtering the silver data. This will be done along with creating a normalization scoring for each event and gender. The work for silver to gold will look somewhat like the following:
+
+- Keep only senior (Professional) Diamond League results for individual events with valid marks. 
+- Score each mark using the median and median absolute deviation for the event and gender, across all seasons. 
+- Average the hourly weather over each venue's session window from `venues.csv`. 
+- Join the results, meet, venue, and weather into one wide table.
+
+Since the scoring will be based on all seasons, it will have to be overwritten each time a new ingestion is done. For serving from gold, charts using PowerBI will be used to visualize the results and answer the questions in the business goals.
 
 ## Undercurrents
 
