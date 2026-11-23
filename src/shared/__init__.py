@@ -1,0 +1,1 @@
+# Shared folder for common utilities and modules used across the project.
