@@ -139,14 +139,14 @@ No transformation is done before saving. Each response is written as is to `bron
 
 <!-- <Design documentation for transformation goes here. What steps are required to transform the data from its original form? Where is it stored (be specific)? Note - a transformation to an efficient data storage format such as delta lake is expected.> -->
 
-For the bronze to silver transformation we will use a notebook in `src/BronzeToSilver` that uses similar Python transformation code as ingestion. The notebook will read the newest copies of each bronze file and will write it in the `silver` container in Delta Lake format. It will end up looking like the following format:
+The bronze to silver transformation is four notebooks in `src/BronzeToSilver`, one for each Silver table. The parsing for each table is in its notebook. The code that every notebook needs is in `src/shared/`. Each table is an external Delta table in the `fall2026_abd.trackfield` schema, stored in the `silver` container:
 
 ```
 silver/
-    competitions/       # One row per meet, from the calendar pages
-    results/            # One row per athlete per race, split by season
-    venues/             # Copy of venues.csv from bronze
-    weather_hourly/     # One row per hour of each meet
+    competitions/       # silver_competitions: one row per meet, from the calendar pages
+    results/            # silver_results: one row per athlete per race
+    venues/             # silver_venues: copy of venues.csv from bronze
+    weather_hourly/     # silver_weather_hourly: one row per hour of each meet, in local time
 ```
 
 The competition is in bronze as embedded JSON, which will get pulled out and put into rows. The event marks in `bronze` are text, so times will be converted into seconds and distances into meeters. Also statuses related to the results like DNF, DNS, DQ, and NM will be put into another column. Lastly, each result will get date stamped so that multi date meets will get their compete date for weather matching.
@@ -157,7 +157,7 @@ Tables will be written / inserted into using merge so that multiple runs of the 
 
 <!-- <Design documentation for serving goes here. What steps are required to transform the initial transformation into a format optimal for your analysis approach? Where is it stored (be specific)? > -->
 
-For the silver to gold serving, we will use another notebook in `src/SilverToGold` that builds a wide Delta table with one row per result. Since we only have two sources and don't want to overcomplicate the analysis, we will not use STAR schema. The folder structure will looks similar to the following:
+For the silver to gold serving, we will use another notebook in `src/SilverToGold` that builds a wide Delta table with one row per result. Since we only have two sources and don't want to overcomplicate the analysis, we will not use STAR schema. The folder structure will look similar to the following:
 
 ``` 
 gold/performance_weather/
@@ -180,7 +180,7 @@ Since undercurrents apply to all stages of the lifecycle, I will focus on the tw
 
 **Orchestration** - It is the running of each pipeline in the correct order and on time. For this project it matters since new results are published weekly during the season, and each layer of the project relies on the previous layer. I plan to use a Databricks Job to run IngestToBronze, BronzeToSilver, and SilverToGold in order each week. The job will be scheduled weekly from May through September.
 
-**Software Engineering** - This undercurrent is about apply good practices like version control, reusuable code, and testing. This is especially relevant to my rpoject since the tack data does not have an API, so the data is relying on the scraper and parser to work correctly. All code is in GitHub, and the logic is in Python modules that are imported into notebooks. Saved test pages are used to test the parser without calling the website. 
+**Software Engineering** - This undercurrent is about applying good practices like version control, reusable code, and testing. This is especially relevant to my project since the track data does not have an API, so the data is relying on the scraper and parser to work correctly. All code is in GitHub. The ingestion logic is in Python modules that are imported into a notebook. The Silver parsing is in one notebook per table, and the code they share for finding new files and merging is in `src/shared/`. Saved test pages are used to test the parser without calling the website. 
 
 ## Implementation
 
