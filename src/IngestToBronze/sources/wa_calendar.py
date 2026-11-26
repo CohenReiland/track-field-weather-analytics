@@ -3,7 +3,7 @@
 from datetime import datetime, timezone
 
 from common.http_client import HttpClient
-from common.next_data import extract_next_data
+from shared.next_data import extract_next_data
 
 CALENDAR_URL = "https://worldathletics.org/competition/calendar-results"
 DIAMOND_LEAGUE_GROUP_ID = 627

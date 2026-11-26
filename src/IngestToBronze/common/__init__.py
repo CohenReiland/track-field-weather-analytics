@@ -1,1 +1,1 @@
-"""Shared helpers: HTTP client, embedded JSON extractor, venue reference data."""
+"""Shared helpers: HTTP client and venue reference data."""

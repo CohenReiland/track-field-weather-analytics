@@ -3,7 +3,7 @@
 from datetime import datetime, timezone
 
 from common.http_client import HttpClient
-from common.next_data import extract_next_data
+from shared.next_data import extract_next_data
 
 RESULTS_URL = (
     "https://worldathletics.org/competition/calendar-results/results/{competition_id}"
