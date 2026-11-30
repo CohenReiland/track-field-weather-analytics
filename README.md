@@ -19,7 +19,7 @@ Questions I want to answer:
 3. Are warmer to normal conditions better for sprints, or are colder conditions better for sprints?
 4. How much does very high or very low humidity impact performance, and is there a range where times or records are consistently set?
 5. Which venues produce the fastest times, and how much does weather contribute to that?
-6. Can the weather conditions at a meet help predict whether a world lead or a meet record is likely to happen there?
+6. Can the weather conditions at a meet help predict whether a world or area record is likely to happen there?
 
 ### Analysis Approach
 
@@ -97,6 +97,7 @@ silver/
     venues/
     weather_hourly/
 gold/
+    event_baselines/
     performance_weather/
 ```
 
@@ -104,7 +105,7 @@ The Bronze container holds the data exactly as it was scraped. For World Athleti
 
 The raw files are under `bronze/raw/`, which is a Unity Catalog volume. The ingest log is a Delta table next to it at `bronze/_ingest_log/`. Unity Catalog does not let a volume and a table share a folder, so they are kept separate.
 
-The Silver and Gold containers will store data in Delta Lake format. It makes it easy to enforce schema, have ACID writes, and time travel, so I can trace back to earlier versions if the transformation script breaks. The results table in Silver will be split by season.
+The Silver and Gold containers will store data in Delta Lake format. It makes it easy to enforce schema, have ACID writes, and time travel, so I can trace back to earlier versions if the transformation script breaks.
 
 ### Ingestion
 
@@ -151,26 +152,34 @@ silver/
 
 The competition is in bronze as embedded JSON, which will get pulled out and put into rows. The event marks in `bronze` are text, so times will be converted into seconds and distances into meeters. Also statuses related to the results like DNF, DNS, DQ, and NM will be put into another column. Lastly, each result will get date stamped so that multi date meets will get their compete date for weather matching.
 
-Tables will be written / inserted into using merge so that multiple runs of the notebook does not create duplicates. 
+Tables will be written / inserted into using merge so that multiple runs of the notebook does not create duplicates.
 
 ### Serving - Silver to Gold
 
 <!-- <Design documentation for serving goes here. What steps are required to transform the initial transformation into a format optimal for your analysis approach? Where is it stored (be specific)? > -->
 
-For the silver to gold serving, we will use another notebook in `src/SilverToGold` that builds a wide Delta table with one row per result. Since we only have two sources and don't want to overcomplicate the analysis, we will not use STAR schema. The folder structure will look similar to the following:
+The silver to gold step is one notebook, `src/SilverToGold/gold_performance_weather`. It builds two Delta tables, stored in the `gold` container:
 
-``` 
-gold/performance_weather/
-``` 
+```
+gold/
+    event_baselines/        # one row per event and gender, with the median and MAD used for scoring
+    performance_weather/    # one row per scored result, with the meet, venue, score, and weather
+```
 
-The main work for this section will include filtering the silver data. This will be done along with creating a normalization scoring for each event and gender. The work for silver to gold will look somewhat like the following:
+Since there are only two sources, the analysis uses one wide table instead of a star schema. Each row has the meet, venue, result, score, and the weather during the session.
 
-- Keep only senior (Professional) Diamond League results for individual events with valid marks. 
-- Score each mark using the median and median absolute deviation for the event and gender, across all seasons. 
-- Average the hourly weather over each venue's session window from `venues.csv`. 
-- Join the results, meet, venue, and weather into one wide table.
+**Filtering.** A result is kept when it is in a Diamond Discipline event, is not a relay, has a valid mark, is a time or a distance, is not hand timed, and is not the One Hour run. Each event also gets an `event_family` (sprint, hurdles, middle, distance, jumps, throws) so results can be grouped when they are charted.
 
-Since the scoring will be based on all seasons, it will have to be overwritten each time a new ingestion is done. For serving from gold, charts using PowerBI will be used to visualize the results and answer the questions in the business goals.
+**Scoring.** Each mark gets a standardized score within its event and gender, using the median and the median absolute deviation (MAD) of every kept mark across all seasons:
+
+- Track events: `(median - mark) / (1.4826 × MAD)`
+- Field events: `(mark - median) / (1.4826 × MAD)`
+
+A higher score is always better. A score of 0 is a typical Diamond League mark for that event, and +1 is about one standard deviation better.
+
+**Checks.** The last cell of the notebook checks that the keys in both tables are unique, that no score or weather value is null, and that every weather window has 3 hours. If a check fails, the notebook fails.
+
+The Gold table will be connected to Power BI in the next stage to visualize the results and answer the questions in the business goals.
 
 ## Undercurrents
 
@@ -180,7 +189,7 @@ Since undercurrents apply to all stages of the lifecycle, I will focus on the tw
 
 **Orchestration** - It is the running of each pipeline in the correct order and on time. For this project it matters since new results are published weekly during the season, and each layer of the project relies on the previous layer. I plan to use a Databricks Job to run IngestToBronze, BronzeToSilver, and SilverToGold in order each week. The job will be scheduled weekly from May through September.
 
-**Software Engineering** - This undercurrent is about applying good practices like version control, reusable code, and testing. This is especially relevant to my project since the track data does not have an API, so the data is relying on the scraper and parser to work correctly. All code is in GitHub. The ingestion logic is in Python modules that are imported into a notebook. The Silver parsing is in one notebook per table, and the code they share for finding new files and merging is in `src/shared/`. Saved test pages are used to test the parser without calling the website. 
+**Software Engineering** - This undercurrent is about applying good practices like version control, reusable code, and testing. This is especially relevant to my project since the track data does not have an API, so the data is relying on the scraper and parser to work correctly. All code is in GitHub. The ingestion logic is in Python modules that are imported into a notebook. The Silver parsing is in one notebook per table, and the code they share for finding new files and merging is in `src/shared/`. Saved test pages are used to test the parser without calling the website.
 
 ## Implementation
 
