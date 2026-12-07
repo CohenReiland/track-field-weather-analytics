@@ -1,0 +1,67 @@
+resources:
+  jobs:
+    trackfield_pipeline:
+      name: trackfield-pipeline
+      schedule:
+        quartz_cron_expression: 0 0 8 ? * Mon
+        timezone_id: America/Chicago
+        pause_status: PAUSED
+      tasks:
+        - task_key: ingest
+          notebook_task:
+            notebook_path: src/IngestToBronze/ingest_notebook
+            base_parameters:
+              mode: weekly
+            source: GIT
+          environment_key: Default
+        - task_key: silver_competitions
+          depends_on:
+            - task_key: ingest
+          notebook_task:
+            notebook_path: src/BronzeToSilver/silver_competitions
+            source: GIT
+          environment_key: Default
+        - task_key: silver_results
+          depends_on:
+            - task_key: ingest
+          notebook_task:
+            notebook_path: src/BronzeToSilver/silver_results
+            source: GIT
+          environment_key: Default
+        - task_key: silver_venues
+          depends_on:
+            - task_key: ingest
+          notebook_task:
+            notebook_path: src/BronzeToSilver/silver_venues
+            source: GIT
+          environment_key: Default
+        - task_key: silver_weather_hourly
+          depends_on:
+            - task_key: ingest
+          notebook_task:
+            notebook_path: src/BronzeToSilver/silver_weather_hourly
+            source: GIT
+          environment_key: Default
+        - task_key: gold
+          depends_on:
+            - task_key: silver_weather_hourly
+            - task_key: silver_venues
+            - task_key: silver_results
+            - task_key: silver_competitions
+          notebook_task:
+            notebook_path: src/SilverToGold/gold_performance_weather
+            base_parameters:
+              rebuild_baselines: "false"
+            source: GIT
+          environment_key: Default
+      git_source:
+        git_url: https://github.com/CohenReiland/CohenReiland-f26-csci422-622-project
+        git_provider: gitHub
+        git_branch: main
+      queue:
+        enabled: true
+      environments:
+        - environment_key: Default
+          spec:
+            environment_version: "6"
+      performance_target: PERFORMANCE_OPTIMIZED
