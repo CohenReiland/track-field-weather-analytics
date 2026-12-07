@@ -150,7 +150,7 @@ silver/
     weather_hourly/     # silver_weather_hourly: one row per hour of each meet, in local time
 ```
 
-The competition is in bronze as embedded JSON, which will get pulled out and put into rows. The event marks in `bronze` are text, so times will be converted into seconds and distances into meeters. Also statuses related to the results like DNF, DNS, DQ, and NM will be put into another column. Lastly, each result will get date stamped so that multi date meets will get their compete date for weather matching.
+The competition is in bronze as embedded JSON, which will get pulled out and put into rows. The event marks in `bronze` are text, so times will be converted into seconds and distances into meters. Also statuses related to the results like DNF, DNS, DQ, and NM will be put into another column. Lastly, each result will get date stamped so that multi date meets will get their compete date for weather matching.
 
 Tables will be written / inserted into using merge so that multiple runs of the notebook does not create duplicates.
 
@@ -179,7 +179,19 @@ A higher score is always better. A score of 0 is a typical Diamond League mark f
 
 **Checks.** The last cell of the notebook checks that the keys in both tables are unique, that no score or weather value is null, and that every weather window has 3 hours. If a check fails, the notebook fails.
 
-The Gold table will be connected to Power BI in the next stage to visualize the results and answer the questions in the business goals.
+The Gold table is connected to Power BI to visualize the results and answer the questions in the business goals.
+
+### Serving - Power BI
+
+The report is a Power BI Desktop file, `trackfield_weather_report.pbix`. Power BI reads the `gold/performance_weather` data straight from the storage account.
+
+The report has five pages:
+
+1. Overview: General summary of the data, the results, and the number of results.
+2. Temperature: Display the average score by temperature for distance, middle, and sprint events.
+3. Humidity: Display the impacts of humidity on performance.
+4. Venues: Show the average score for each venue.
+5. Records: Show the average values for records to help identify which conditions lead to the best performances.
 
 ## Undercurrents
 
@@ -187,7 +199,9 @@ The Gold table will be connected to Power BI in the next stage to visualize the 
 
 Since undercurrents apply to all stages of the lifecycle, I will focus on the two that are the most relevant to this project.
 
-**Orchestration** - It is the running of each pipeline in the correct order and on time. For this project it matters since new results are published weekly during the season, and each layer of the project relies on the previous layer. I plan to use a Databricks Job to run IngestToBronze, BronzeToSilver, and SilverToGold in order each week. The job will be scheduled weekly from May through September.
+**Orchestration** - It is the running of each pipeline in the correct order and on time. For this project it matters since new results are published weekly during the season, and each layer of the project relies on the previous layer. A Databricks Job runs IngestToBronze, BronzeToSilver, and SilverToGold in order. The ingest task runs first, then the four Silver notebooks, and the Gold notebook runs after all four finish. It is scheduled every Monday at 8 AM, but the schedule is paused outside of the season. The job definition is saved in `job.yaml` so it can be rebuilt.
+
+![Databricks Job Structure](SupplementaryInfo/serve/DatabricksJobStructure.png)
 
 **Software Engineering** - This undercurrent is about applying good practices like version control, reusable code, and testing. This is especially relevant to my project since the track data does not have an API, so the data is relying on the scraper and parser to work correctly. All code is in GitHub. The ingestion logic is in Python modules that are imported into a notebook. The Silver parsing is in one notebook per table, and the code they share for finding new files and merging is in `src/shared/`. Saved test pages are used to test the parser without calling the website.
 
@@ -195,6 +209,27 @@ Since undercurrents apply to all stages of the lifecycle, I will focus on the tw
 
 ### Navigating the repo
 
+```
+src/
+    IngestToBronze/     # Ingest notebook and the Python modules it imports
+    BronzeToSilver/     # One notebook for each Silver table
+    SilverToGold/       # Notebook that builds the baselines and the Gold table
+    shared/             # Shared code for Silver and Gold notebooks
+    Orchestration/      # Databricks Job definition
+    Serving/            # Power BI report
+tests/                  # Script to save test pages and the HTML used to test the parser
+SupplementaryInfo/      # Extra information for the project
+requirements.txt        # Python packages for running the code
+```
+
 ### Reproduction steps
 
-<The spirit of this effort is that someone else could start with this repo and reproduce your analysis.  Outline the steps required to do so in this section.  This should include a description of the repo layout to ease navigation.>
+<!-- <The spirit of this effort is that someone else could start with this repo and reproduce your analysis.  Outline the steps required to do so in this section.  This should include a description of the repo layout to ease navigation.> -->
+
+1. Create an Azure storage account with hierarchical namespace turned on, and add three containers for `bronze`, `silver`, and `gold`.
+2. Create an Azure Databricks workspace. Add a storage credential and one external location for each container.
+3. Add this code to the workspace. If the storage account has a different name, update the paths at the top of each notebook.
+4. Run ingest notebook once with the mode set to `backfill` to pull every Diamond League meet.
+5. Run the four `BronzeToSilver` notebooks, then `SilverToGold` notebooks. The first Gold run builds the baselines.
+6. Create the Databricks Job from `job.yaml` for the weekly runs.
+7. Open `trackfield_weather_report.pbix` in Power BI Desktop. Update the storage account URL in the query if needed, sign in with the storage account key, and click Refresh.
