@@ -197,11 +197,11 @@ The report has five pages:
 
 The report covers 33,027 scored results from 224 meets at 28 venues over 16 seasons.
 
-1. Temperature has very little effect on distance times. The average score stays relatively flat, and most records were set near our average temperature.
+1. Temperature has very little effect on distance times. The average score stays relatively flat, and most records were set near the average temperature.
 2. Colder conditions are not clearly better for distance events, and there is no temperature where performance starts to drop. My idea was not strongly supported.
 3. Sprints performed a little better in warmer conditions. The average score is about 0.2 to 0.3 higher than average.
-4. Humidity has very little effect between 30 and 80 %. Most records were set between near the average.
-5. The some of the fastest venues include Chorzów, Eugene, and Monaco.
+4. Humidity has very little effect between 30 and 80 %. Most records were set near the average humidity.
+5. Some of the fastest venues include Chorzów, Eugene, and Monaco.
 6. On average record meets were warmer, drier, and had more tailwind than the average result. However, there are only 53 records, so the weather is a weak signal and not enough to predict a record.
 
 Overall, the weather has a smaller effect than I expected, and the venue matters more than its weather.
