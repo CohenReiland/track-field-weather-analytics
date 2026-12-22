@@ -1,0 +1,5 @@
+# Saved web pages used as test data, not project code
+tests/test_html/** linguist-vendored
+
+# The notebooks are PySpark, so count them as Python
+*.ipynb linguist-language=Python
